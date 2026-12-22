@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wesellmachines-mcp"
+version = "0.1.0"
+description = "MCP server and CLI for searching 1,150+ live used industrial machinery listings, active buyer demand, and B2B RFQs on WeSellMachines.com."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Marcin Białczyk", email = "info@wesellmachines.com" },
+    { name = "WeSellMachines.com (Spartacus Machinery Sp. z o.o.)", email = "info@wesellmachines.com" },
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "industrial-machinery",
+    "used-machinery",
+    "cnc",
+    "manufacturing",
+    "b2b-procurement",
+    "wesellmachines",
+    "woodworking-machinery",
+    "metalworking",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Manufacturing",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "httpx>=0.27.0,<1.0.0",
+    "mcp>=1.2.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "respx>=0.21.0",
+    "ruff>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://www.wesellmachines.com"
+Repository = "https://github.com/wesellmachines/wesellmachines-mcp"
+Documentation = "https://a2machine.com/agents"
+Issues = "https://github.com/wesellmachines/wesellmachines-mcp/issues"
+
+[project.scripts]
+wesellmachines-mcp = "wesellmachines_mcp.server:main"
+wsm = "wesellmachines_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wesellmachines_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

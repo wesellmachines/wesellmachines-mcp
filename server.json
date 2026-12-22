@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.wesellmachines/wesellmachines-mcp",
+  "title": "WeSellMachines.com Industrial Machinery Stock & RFQ",
+  "description": "Search 1,150+ live used industrial machinery listings across Europe, inspect active buyer demand (sourcing-now), and submit human-reviewed B2B RFQs.",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.wesellmachines.com",
+  "repository": {
+    "url": "https://github.com/wesellmachines/wesellmachines-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "wesellmachines-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent.a2machine.com/mcp"
+    }
+  ]
+}
